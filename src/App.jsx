@@ -125,13 +125,23 @@ export default function App() {
     try { await navigator.clipboard.writeText(profile.email); flash('Email copied to clipboard ✓'); }
     catch { flash(profile.email); }
   };
-  const sendMail = (e) => {
-    e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio enquiry from ${form.name}`);
-    const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
+ const sendMail = (e) => {
+  e.preventDefault();
+  const subject = encodeURIComponent(`Portfolio enquiry from ${form.name}`);
+  const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  if (isMobile) {
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
     flash('Opening your email app…');
-  };
+  } else {
+    window.open(
+      `https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}&su=${subject}&body=${body}`,
+      '_blank'
+    );
+    flash('Opening Gmail…');
+  }
+};
 
   return (
     <>
